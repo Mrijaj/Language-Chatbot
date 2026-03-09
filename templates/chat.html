@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Professional Chat Styling */
+    .chat-card {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 80vh; /* Takes up most of the screen */
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .chat-header {
+        background: #4a90e2; /* College Blue */
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .chat-header h2 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+
+    .header-controls { display: flex; gap: 10px; align-items: center; }
+
+    .reset-btn {
+        background: rgba(255,255,255,0.2);
+        border: 1px solid rgba(255,255,255,0.4);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    .reset-btn:hover { background: rgba(255,255,255,0.3); }
+
+    .lang-select {
+        padding: 5px 10px;
+        border-radius: 20px;
+        border: none;
+        outline: none;
+        font-size: 0.85rem;
+        cursor: pointer;
+        background: white;
+        color: #333;
+    }
+
+    /* Chat Area */
+    .chat-box {
+        flex: 1;
+        background: #f8f9fa;
+        padding: 20px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .message {
+        max-width: 80%;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        position: relative;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .bot-msg {
+        align-self: flex-start;
+        background: white;
+        color: #333;
+        border: 1px solid #eee;
+        border-bottom-left-radius: 2px;
+    }
+
+    .user-msg {
+        align-self: flex-end;
+        background: #4a90e2;
+        color: white;
+        border-bottom-right-radius: 2px;
+        box-shadow: 0 2px 5px rgba(74, 144, 226, 0.2);
+    }
+
+    .loading-dots { font-style: italic; color: #888; font-size: 0.8rem; }
+
+    /* Input Area */
+    .input-area {
+        padding: 20px;
+        background: white;
+        border-top: 1px solid #eee;
+        display: flex;
+        gap: 10px;
+    }
+
+    #user-input {
+        flex: 1;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 25px;
+        outline: none;
+        font-size: 1rem;
+        transition: 0.3s;
+    }
+    #user-input:focus { border-color: #4a90e2; box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1); }
+
+    .send-btn {
+        background: #4a90e2;
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        transition: 0.2s;
+    }
+    .send-btn:hover { background: #357abd; transform: scale(1.05); }
+    .send-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+
+</style>
+
+<div class="chat-card">
+    <div class="chat-header">
+        <h2>🎓 Campus Genie</h2>
+        <div class="header-controls">
+            <select id="lang-select" class="lang-select">
+                <option value="en">English</option>
+                <option value="hi">Hindi (हिंदी)</option>
+                <option value="mr">Marathi (मराठी)</option>
+                <option value="ta">Tamil (தமிழ்)</option>
+                <option value="te">Telugu (తెలుగు)</option>
+            </select>
+            <button class="reset-btn" onclick="clearHistory()" title="Start a new topic">🔄 Reset</button>
+        </div>
+    </div>
+
+    <div class="chat-box" id="chat-box">
+        <div class="message bot-msg">
+            👋 Hello! I am your AI Campus Assistant.<br>
+            I can answer questions in 5 languages. Try asking about fees, deadlines, or scholarships!
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="user-input" placeholder="Type your query here..." onkeypress="handleEnter(event)">
+        <button class="send-btn" onclick="sendMessage()" id="send-btn">➤</button>
+    </div>
+</div>
+
+<script>
+    const chatBox = document.getElementById('chat-box');
+    const userInput = document.getElementById('user-input');
+    const langSelect = document.getElementById('lang-select');
+    const sendBtn = document.getElementById('send-btn');
+
+    // Handle "Enter" key press
+    function handleEnter(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    }
+
+    async function sendMessage() {
+        const text = userInput.value.trim();
+        const lang = langSelect.value;
+
+        if (!text) return;
+
+        // 1. Disable Input & Add User Message
+        userInput.disabled = true;
+        sendBtn.disabled = true;
+        addMessage(text, 'user-msg');
+        userInput.value = '';
+
+        // 2. Add Loading Indicator
+        const loadingId = 'loading-' + Date.now();
+        chatBox.innerHTML += `<div class="message bot-msg loading-dots" id="${loadingId}">Thinking...</div>`;
+        scrollToBottom();
+
+        try {
+            // 3. Call API
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query: text, language: lang })
+            });
+
+            const data = await response.json();
+
+            // 4. Remove Loading & Add Bot Response
+            document.getElementById(loadingId).remove();
+
+            if (data.error) {
+                addMessage("⚠️ " + data.error, 'bot-msg');
+            } else {
+                addMessage(data.answer, 'bot-msg');
+            }
+
+        } catch (error) {
+            document.getElementById(loadingId).remove();
+            addMessage("❌ Network Error. Please check if the server is running.", 'bot-msg');
+        }
+
+        // 5. Re-enable Input
+        userInput.disabled = false;
+        sendBtn.disabled = false;
+        userInput.focus();
+    }
+
+    async function clearHistory() {
+        try {
+            await fetch('/api/clear_history', { method: 'POST' });
+            chatBox.innerHTML = ''; // Clear visual chat
+            addMessage("🔄 Memory cleared! You can start a new topic.", 'bot-msg');
+        } catch (e) {
+            alert("Failed to clear memory");
+        }
+    }
+
+    function addMessage(text, className) {
+        const div = document.createElement('div');
+        div.className = `message ${className}`;
+        // Convert newlines to breaks for better formatting
+        div.innerHTML = text.replace(/\n/g, '<br>');
+        chatBox.appendChild(div);
+        scrollToBottom();
+    }
+
+    function scrollToBottom() {
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+</script>
+{% endblock %}

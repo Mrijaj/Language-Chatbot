@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: auto;">
+    <h2 style="text-align: center;">📄 Knowledge Base Manager</h2>
+    <p style="text-align: center; color: #666;">Upload official circulars (PDF) here. The AI will read and learn them instantly.</p>
+
+    <div style="border: 2px dashed #ccc; padding: 40px; text-align: center; margin-top: 20px; border-radius: 10px;">
+        <input type="file" id="pdfFile" accept=".pdf" style="margin-bottom: 20px;">
+        <br>
+        <button class="success" onclick="uploadFile()">🚀 Upload & Train AI</button>
+    </div>
+
+    <div id="status-area" style="margin-top: 20px; text-align: center; font-weight: bold; display: none;"></div>
+</div>
+
+<script>
+    async function uploadFile() {
+        const fileInput = document.getElementById('pdfFile');
+        const statusDiv = document.getElementById('status-area');
+
+        // 1. Validation
+        if(fileInput.files.length === 0) {
+            alert("Please select a PDF file first!");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+
+        // 2. Show "Processing" State
+        statusDiv.style.display = "block";
+        statusDiv.innerText = "⏳ Reading PDF & Updating Brain... (This takes a few seconds)";
+        statusDiv.style.color = "blue";
+
+        try {
+            // 3. Send to Backend
+            const response = await fetch('/api/upload', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+
+            // 4. Handle Result
+            if (response.ok) {
+                statusDiv.innerText = "✅ Success: " + result.message;
+                statusDiv.style.color = "green";
+                fileInput.value = ""; // Clear input
+            } else {
+                statusDiv.innerText = "❌ Error: " + result.error;
+                statusDiv.style.color = "red";
+            }
+        } catch (error) {
+            statusDiv.innerText = "❌ Network Error.";
+            statusDiv.style.color = "red";
+        }
+    }
+</script>
+{% endblock %}

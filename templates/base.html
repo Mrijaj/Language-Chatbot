@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Bot</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/picnic">
+    <style>
+        body { padding: 20px; background-color: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        nav { margin-bottom: 20px; }
+        nav a { margin-right: 15px; font-weight: bold; text-decoration: none; color: #333; }
+        .chat-box { height: 400px; overflow-y: scroll; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; background: #fff; }
+        .message { margin: 5px 0; padding: 8px 12px; border-radius: 15px; max-width: 70%; }
+        .user-msg { background: #0074D9; color: white; margin-left: auto; text-align: right; }
+        .bot-msg { background: #ddd; color: black; margin-right: auto; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav class="card">
+            <a href="/">💬 Student Chat</a>
+            <a href="/admin">⚙️ Admin Panel</a>
+        </nav>
+
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>

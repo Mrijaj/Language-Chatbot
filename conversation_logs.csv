@@ -1,0 +1,53 @@
+Timestamp,User Query,Bot Response
+2026-01-24 17:04:45.219210,Hello,Hello. How can I assist you today? Do you have a question regarding the provided context about the Ministry of Earth Sciences projects?
+2026-01-24 17:05:55.584556,Reply me in marathi,"नमस्कार, मी तुमच्या मदतीसाठी इथे आहे. काय प्रश्न आहे तुमचा?"
+2026-01-24 17:06:21.240977,Mala code sang,"कोड काय आहे ते सांगा, मी तुमच्या मदतीसाठी इथे आहे."
+2026-01-24 17:06:45.660781,mala python code sang,मला माहित नाही की तुम्ही कोणता पायथन कोड मागितला आहे. प्रदान केलेल्या संदर्भात कोणताही कोड नाही. जर तुम्ही मला अधिक माहिती दिली तर मी तुमच्या मदतीला येईल.
+2026-01-24 17:09:52.899175,What is the fee structure?,I don't know. The context provided does not mention the fee structure.
+2026-01-24 17:10:20.049947,What is the exam date?,"I don't know. The context provided does not mention the exam date, but it does mention a date ""8/31/25, 7:31 PM"" which appears to be related to the Smart India Hackathon, but it's not clear if this is an exam date."
+2026-01-24 17:10:53.945330,Hello,"வணக்கம்! நான் உங்களுக்கு உதவ வந்துள்ளேன், ஆனால் உங்கள் கேள்வி எனக்கு இன்னும் கிடைக்கவில்லை. உங்கள் கேள்வி என்ன?"
+2026-01-24 17:11:11.745061,Hello,నమస్కారం. ఈరోజు నేను మీకు ఎలా సహాయం చేయగలను? ఇంతకు ముందు అందించిన సందర్భం గురించి మీకు సందేహం ఉందా?
+2026-01-24 17:11:52.544045,Can you reply in english for telegu i mean type the word of telegu in english,"నేను ఇంగ్లీషులో సమాధానం ఇస్తాను. మీరు నన్ను ""నమస్కారం"" (తెలుగు గ్రీటింగ్) అనే పదాన్ని ఇంగ్లీషులో టైప్ చేయాలనుకున్నారు, కాబట్టి నేను ఇక నుండి అలా చేస్తాను.
+
+కాబట్టి, మిమ్మల్ని అభినందించడానికి, నేను ఇలా చెబుతాను: నమస్కారం. ఈరోజు నేను మీకు ఎలా సహాయం చేయగలను? ఇంతకు ముందు అందించిన సందర్భం గురించి మీకు ఏవైనా ప్రశ్నలు ఉన్నాయా?"
+2026-01-24 17:12:07.156622,Kaisa hai?,"మీరు హిందీ మాట్లాడుతున్నారని నేను చూస్తున్నాను. నేను పదాలను ఆంగ్లంలో టైప్ చేస్తాను. మీరు ""కైసా హై?"" అంటే ""ఎలా ఉన్నారు?"" ఆంగ్లంలో.
+
+కాబట్టి, నేను ప్రతిస్పందిస్తాను: మెయిన్ తీక్ హూన్, ధన్యవాద్! (నేను బాగున్నాను, ధన్యవాదాలు!) ఈ రోజు నేను మీకు ఎలా సహాయం చేయగలను?"
+2026-01-24 17:12:24.248412,Kaise ho/,"You're speaking in Hindi again. I'll type out the words in English. You said ""Kaise ho"".
+
+In English, ""Kaise ho"" means ""How are you?"". 
+
+So, I'll respond: Main theek hoon, dhanyavad! (I'm fine, thank you!) How can I assist you today? 
+
+By the way, going back to the context you provided earlier, do you have any questions about the Smart India Hackathon or the problem statement about developing computer programs to identify design principles behind Kolam designs?"
+2026-01-24 17:16:05.326585,Scholarship,I don't know. The context provided does not mention anything about scholarship. It appears to be a list of students with pending documents for admission to various undergraduate programs.
+2026-01-24 17:16:51.273282,list me the names of document pending,"Based on the context, the list of documents that may be pending for some students includes:
+
+1. 10th Marksheet
+2. 12th / Diploma Marksheet
+3. Graduation Marksheet
+4. LC/TC (Leaving Certificate/Transfer Certificate)
+5. Migration Certificate
+6. Domicile Certificate
+7. Nationality Certificate
+8. Aadhar Card
+9. Anti-Ragging Affidavit
+10. Gap Certificate
+11. Caste Certificate
+12. Caste Validity Certificate
+13. Non-Creamy Layer Certificate
+14. EWS (Economically Weaker Section) Certificate
+
+Note that not all students have all of these documents pending, and some may have already submitted certain documents."
+2026-01-24 17:17:24.893179,Can you find sohel tamboli in the list?,"No, I couldn't find ""Sohel Tamboli"" in the provided context. The context appears to be a list of projects or initiatives, and it doesn't seem to include any names of individuals."
+2026-01-24 17:18:38.529791,Tell me the pending documents for ARADHYA,"I don't know. The name ""Aradhya"" is not mentioned in the provided context. The context only lists the names of students such as MURKEWAR PADMAVATI AMOD, MURKUTE SANDIP PRAKASH, MUSALE DEEP ROHINI, NAWALE PAYAL HARIDAS, NEHARKAR PRAVIN RAJENDRA, PABLE AYUSH SOMNATH, KADAM SAMRUDDHI SANTOSH, KADAM YASH SHANKAR, KAJALKAR ADITYA RANGANATH, and KALBHOR SARTHAK RAMDAS, but it does not mention ""Aradhya""."
+2026-01-24 17:19:18.059587,tell me about yash shankar,"I don't know about Yash Shankar. The provided context does mention a ""KADAM YASH SHANKAR"", but it doesn't provide any additional information about this person beyond their name and the fact that they are likely a student."
+2026-02-14 11:21:03.602169,Hello,Hello. How can I assist you today based on the provided context?
+2026-02-14 11:21:15.200351,Hii,फिर से हैलो। क्या स्मार्ट इंडिया हैकथॉन या रोबोटिक्स और आर्टिफिशियल इंटेलिजेंस में बैचलर ऑफ टेक्नोलॉजी में नामांकित छात्रों के संदर्भ के आधार पर आप कुछ विशेष जानना या चर्चा करना चाहेंगे?
+2026-02-14 11:21:48.694959,Hello,"पुन्हा नमस्कार. प्रदान केलेल्या संदर्भाच्या आधारावर तुम्हाला काही विशिष्ट जाणून घ्यायचे आहे किंवा चर्चा करायची आहे का, जसे की रोबोटिक्स आणि आर्टिफिशियल इंटेलिजेंसमधील बॅचलर ऑफ टेक्नॉलॉजी किंवा स्मार्ट इंडिया हॅकाथॉन प्रकल्पांमध्ये प्रवेश घेतलेल्या विद्यार्थ्यांनी?"
+2026-02-14 11:22:37.811874,Hello,மீண்டும் வணக்கம். ரோபாட்டிக்ஸ் மற்றும் செயற்கை நுண்ணறிவில் இளங்கலை தொழில்நுட்பம் அல்லது ஸ்மார்ட் இந்தியா ஹேக்கத்தான் திட்டங்கள் குறித்து நீங்கள் தெரிந்துகொள்ள அல்லது விவாதிக்க விரும்புகிறீர்களா?
+2026-02-14 11:23:16.611493,Tell me about my fees,"मुझे आपकी फीस के बारे में नहीं पता. दिए गए संदर्भ में फीस के बारे में कोई जानकारी नहीं है। यदि आपके पास संदर्भ से संबंधित कोई विशिष्ट प्रश्न हैं, तो मुझे सहायता करने में खुशी होगी।"
+2026-02-14 11:27:06.806091,Hi,नमस्ते। आज मैं आपकी कैसे सहायता कर सकता हूँ? क्या आपके पास दिए गए संदर्भ के बारे में कोई प्रश्न है?
+2026-02-14 11:27:25.522737,Meri college ki fees kya hai?,"मुझे खेद है, लेकिन दिए गए संदर्भ में आपकी कॉलेज की फीस के बारे में कोई जानकारी नहीं है। यह सूची केवल छात्रों द्वारा जमा किए गए दस्तावेजों की स्थिति को दर्शाती है। यदि आप अपनी फीस के बारे में जानना चाहते हैं, तो कृपया अपने कॉलेज के प्रशासनिक कार्यालय से संपर्क करें।"
+2026-03-10 02:46:09.679346,Hii,Hello. How can I assist you today?
+2026-03-10 02:46:09.723013,hello,Hello. How can I help you with the provided context?
