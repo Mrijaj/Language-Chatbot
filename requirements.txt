@@ -1,0 +1,7 @@
+flask
+langchain
+groq
+faiss-cpu
+python-dotenv
+pandas
+numpy
